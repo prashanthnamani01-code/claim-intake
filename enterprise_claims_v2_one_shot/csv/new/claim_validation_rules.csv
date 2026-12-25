@@ -1,0 +1,7 @@
+validation_rule_id,rule_name,field_name,rule_type,rule_expression,error_message,is_active
+VR001,VIN_EXISTS,vin,MASTER_LOOKUP,"{""table"":""vehicle_master"",""column"":""vin""}",VIN was not found in vehicle master.,True
+VR002,RA_EXISTS,ra_number,MASTER_LOOKUP,"{""table"":""rental_agreements"",""column"":""ra_number""}",Rental agreement was not found.,True
+VR003,RA_VIN_MATCH,vin,RELATIONSHIP,"{""join"":""rental_agreements.vehicle_id=vehicle_master.vehicle_id"",""compare"":""claims.vin=vehicle_master.vin""}",Rental agreement does not belong to the supplied VIN.,True
+VR004,DATE_OF_LOSS_IN_RENTAL,date_of_loss,DATE_RANGE,"{""start"":""rental_agreements.checkout_date"",""end"":""rental_agreements.checkin_date"",""inclusive"":true}",Date of Loss is outside the rental period; route for exception review.,True
+VR005,DUPLICATE_CLAIM,"vin,ra_number,date_of_loss",DUPLICATE_LOOKUP,"{""table"":""claims"",""columns"":[""vin"",""ra_number"",""date_of_loss""]}","A claim already exists for this VIN, RA and Date of Loss.",True
+VR006,NON_NEGATIVE_ESTIMATE,estimated_amount,NUMERIC,"{""minimum"":0}",Estimate amount cannot be negative.,True

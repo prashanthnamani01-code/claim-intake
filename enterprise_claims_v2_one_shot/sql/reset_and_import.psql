@@ -1,0 +1,54 @@
+-- DESTRUCTIVE RESET: drops and recreates everything in public schema.
+-- The PowerShell launcher replaces __PACKAGE_ROOT__ with this package's path.
+\set ON_ERROR_STOP on
+
+DROP SCHEMA IF EXISTS public CASCADE;
+CREATE SCHEMA public;
+
+\ir sql/original_schema.sql
+
+-- Load the 13 supplied baseline CSVs in foreign-key-safe order.
+\copy vehicle_master FROM '__PACKAGE_ROOT__/csv/existing/vehicle_master.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy rental_agreements FROM '__PACKAGE_ROOT__/csv/existing/rental_agreements.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claims FROM '__PACKAGE_ROOT__/csv/existing/claims.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_documents FROM '__PACKAGE_ROOT__/csv/existing/claim_documents.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy ra_vehicle_details FROM '__PACKAGE_ROOT__/csv/existing/ra_vehicle_details.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy billing_rules FROM '__PACKAGE_ROOT__/csv/existing/billing_rules.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy billing_records FROM '__PACKAGE_ROOT__/csv/existing/billing_records.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_workflows FROM '__PACKAGE_ROOT__/csv/existing/claim_workflows.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy human_approvals FROM '__PACKAGE_ROOT__/csv/existing/human_approvals.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy agent_executions FROM '__PACKAGE_ROOT__/csv/existing/agent_executions.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy duplicate_check_history FROM '__PACKAGE_ROOT__/csv/existing/duplicate_check_history.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy audit_logs FROM '__PACKAGE_ROOT__/csv/existing/audit_logs.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy historical_recovery_ml_dataset FROM '__PACKAGE_ROOT__/csv/existing/historical_recovery_ml_dataset.csv' WITH (FORMAT CSV, HEADER TRUE);
+
+-- Apply V2 schema after baseline data is loaded.
+\ir sql/V002__claims_schema_upgrade.sql
+
+-- Load V2 configuration and derived snapshots.
+\copy claim_field_config (field_config_id, field_name, display_name, data_type, field_source, is_required, is_active, validation_rule, display_order) FROM '__PACKAGE_ROOT__/csv/new/claim_field_config.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_mapping_config (mapping_id, target_field, source_table, source_field, mapping_type, is_active, priority) FROM '__PACKAGE_ROOT__/csv/new/claim_mapping_config.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_validation_rules (validation_rule_id, rule_name, field_name, rule_type, rule_expression, error_message, is_active) FROM '__PACKAGE_ROOT__/csv/new/claim_validation_rules.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_vehicle_snapshot FROM '__PACKAGE_ROOT__/csv/new/claim_vehicle_snapshot.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy claim_rental_snapshot FROM '__PACKAGE_ROOT__/csv/new/claim_rental_snapshot.csv' WITH (FORMAT CSV, HEADER TRUE);
+
+-- Summary counts.
+SELECT 'vehicle_master' AS table_name, COUNT(*) AS rows FROM vehicle_master
+UNION ALL SELECT 'rental_agreements', COUNT(*) FROM rental_agreements
+UNION ALL SELECT 'claims', COUNT(*) FROM claims
+UNION ALL SELECT 'claim_documents', COUNT(*) FROM claim_documents
+UNION ALL SELECT 'ra_vehicle_details', COUNT(*) FROM ra_vehicle_details
+UNION ALL SELECT 'billing_rules', COUNT(*) FROM billing_rules
+UNION ALL SELECT 'billing_records', COUNT(*) FROM billing_records
+UNION ALL SELECT 'claim_workflows', COUNT(*) FROM claim_workflows
+UNION ALL SELECT 'human_approvals', COUNT(*) FROM human_approvals
+UNION ALL SELECT 'agent_executions', COUNT(*) FROM agent_executions
+UNION ALL SELECT 'duplicate_check_history', COUNT(*) FROM duplicate_check_history
+UNION ALL SELECT 'audit_logs', COUNT(*) FROM audit_logs
+UNION ALL SELECT 'historical_recovery_ml_dataset', COUNT(*) FROM historical_recovery_ml_dataset
+UNION ALL SELECT 'claim_vehicle_snapshot', COUNT(*) FROM claim_vehicle_snapshot
+UNION ALL SELECT 'claim_rental_snapshot', COUNT(*) FROM claim_rental_snapshot
+UNION ALL SELECT 'claim_field_config', COUNT(*) FROM claim_field_config
+UNION ALL SELECT 'claim_mapping_config', COUNT(*) FROM claim_mapping_config
+UNION ALL SELECT 'claim_validation_rules', COUNT(*) FROM claim_validation_rules
+ORDER BY table_name;

@@ -1,0 +1,187 @@
+{
+  "source_rows": {
+    "vehicle_master.csv": 500,
+    "rental_agreements.csv": 500,
+    "claims.csv": 500,
+    "claim_documents.csv": 2237,
+    "ra_vehicle_details.csv": 500,
+    "billing_rules.csv": 10,
+    "billing_records.csv": 500,
+    "claim_workflows.csv": 500,
+    "human_approvals.csv": 1504,
+    "agent_executions.csv": 1500,
+    "duplicate_check_history.csv": 500,
+    "audit_logs.csv": 500,
+    "historical_recovery_ml_dataset.csv": 500
+  },
+  "nulls": {
+    "vehicle_master.csv": {
+      "vehicle_id": 0,
+      "vin": 0,
+      "make": 0,
+      "model": 0,
+      "model_year": 0,
+      "vehicle_status": 0,
+      "home_state": 0
+    },
+    "rental_agreements.csv": {
+      "ra_number": 0,
+      "vehicle_id": 0,
+      "customer_id": 0,
+      "checkout_date": 0,
+      "checkin_date": 0,
+      "ra_status": 0
+    },
+    "claims.csv": {
+      "claim_id": 0,
+      "vin": 0,
+      "ra_number": 0,
+      "date_of_loss": 0,
+      "state_code": 0,
+      "claim_status": 0,
+      "claim_type": 0,
+      "reported_damage_type": 0,
+      "reported_at": 0,
+      "created_by": 0,
+      "description": 0
+    },
+    "claim_documents.csv": {
+      "document_id": 0,
+      "claim_id": 0,
+      "document_type": 0,
+      "s3_bucket": 0,
+      "s3_key": 0,
+      "document_status": 0,
+      "extracted_text_status": 0,
+      "uploaded_at": 0
+    },
+    "ra_vehicle_details.csv": {
+      "ra_number": 0,
+      "check_out_mileage": 0,
+      "check_in_mileage": 0,
+      "check_out_condition": 0,
+      "check_in_condition": 0,
+      "source_system": 0,
+      "last_verified_at": 0
+    },
+    "billing_rules.csv": {
+      "rule_id": 0,
+      "state_code": 0,
+      "effective_from": 0,
+      "effective_to": 0,
+      "administrative_fee_type": 0,
+      "administrative_fee_value": 0,
+      "towing_rate_type": 0,
+      "towing_cap": 0,
+      "tax_rate": 0,
+      "rule_version": 0,
+      "is_active": 0,
+      "notes": 0
+    },
+    "billing_records.csv": {
+      "billing_id": 0,
+      "claim_id": 0,
+      "state_code": 0,
+      "damage_amount": 0,
+      "administrative_charge": 0,
+      "towing_charge": 0,
+      "other_charges": 0,
+      "tax_amount": 0,
+      "proposed_total": 0,
+      "final_approved_total": 225,
+      "billing_status": 0,
+      "rule_version": 0
+    },
+    "claim_workflows.csv": {
+      "workflow_id": 0,
+      "claim_id": 0,
+      "current_step": 0,
+      "workflow_status": 0,
+      "last_completed_step": 0,
+      "version": 0,
+      "updated_at": 0
+    },
+    "human_approvals.csv": {
+      "approval_id": 0,
+      "claim_id": 0,
+      "stage": 0,
+      "reviewer_id": 0,
+      "decision": 0,
+      "comments": 0,
+      "decided_at": 0
+    },
+    "agent_executions.csv": {
+      "execution_id": 0,
+      "claim_id": 0,
+      "agent_name": 0,
+      "execution_status": 0,
+      "attempt_number": 0,
+      "started_at": 0,
+      "completed_at": 0,
+      "error_message": 1500
+    },
+    "duplicate_check_history.csv": {
+      "duplicate_check_id": 0,
+      "claim_id": 0,
+      "vin": 0,
+      "ra_number": 0,
+      "date_of_loss": 0,
+      "match_count": 0,
+      "match_outcome": 0,
+      "checked_at": 0
+    },
+    "audit_logs.csv": {
+      "audit_id": 0,
+      "claim_id": 0,
+      "actor_type": 0,
+      "actor_id": 0,
+      "action": 0,
+      "old_value": 500,
+      "new_value": 0,
+      "event_timestamp": 0
+    },
+    "historical_recovery_ml_dataset.csv": {
+      "historical_claim_id": 0,
+      "state_code": 0,
+      "damage_type": 0,
+      "repair_cost": 0,
+      "third_party_identified": 0,
+      "evidence_complete": 0,
+      "recovery_success": 0,
+      "recovered_amount": 0,
+      "days_to_resolution": 0
+    }
+  },
+  "integrity_checks": {
+    "duplicate_vehicle_ids": 0,
+    "duplicate_vins": 0,
+    "duplicate_ra_numbers": 0,
+    "duplicate_claim_ids": 0,
+    "duplicate_claim_triplets": 0,
+    "orphan_ra_vehicle": 0,
+    "orphan_claim_ra": 0,
+    "orphan_claim_documents": 0,
+    "orphan_billing_claim": 0,
+    "orphan_rvd_ra": 0,
+    "vin_mismatches": 0,
+    "outside_rental_period": 0
+  },
+  "billing_final_approved_nulls_by_status": {
+    "APPROVED": 45,
+    "CORRECTION_REQUIRED": 62,
+    "DRAFT": 59,
+    "PENDING_REVIEW": 59
+  },
+  "billing_status_counts": {
+    "CORRECTION_REQUIRED": 140,
+    "PENDING_REVIEW": 130,
+    "DRAFT": 119,
+    "APPROVED": 111
+  },
+  "notes": [
+    "225 billing_records.final_approved_total values are NULL; preserved unchanged.",
+    "45 records with billing_status APPROVED have NULL final_approved_total; investigate, do not auto-fill.",
+    "billing_rules notes explicitly label the rules synthetic examples.",
+    "New incident, party, estimate and transaction templates are empty because no source facts were supplied."
+  ]
+}

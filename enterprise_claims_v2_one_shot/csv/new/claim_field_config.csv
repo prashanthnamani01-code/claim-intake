@@ -1,0 +1,20 @@
+field_config_id,field_name,display_name,data_type,field_source,is_required,is_active,validation_rule,display_order
+FC001,vin,VIN,STRING,VEHICLE_MASTER,True,True,"{""type"":""exists"",""table"":""vehicle_master"",""column"":""vin""}",1
+FC002,ra_number,Rental Agreement Number,STRING,RENTAL_AGREEMENTS,True,True,"{""type"":""exists"",""table"":""rental_agreements"",""column"":""ra_number""}",2
+FC003,date_of_loss,Date of Loss,DATE,USER,True,True,"{""type"":""within_rental_period""}",3
+FC004,claim_type,Claim Type,STRING,USER,True,True,"{""type"":""non_empty""}",4
+FC005,reported_damage_type,Reported Damage Type,STRING,USER,True,True,"{""type"":""non_empty""}",5
+FC006,description,Incident Description,TEXT,USER,True,True,"{""type"":""non_empty""}",6
+FC007,make,Vehicle Make,STRING,VEHICLE_MASTER,False,True,{},10
+FC008,model,Vehicle Model,STRING,VEHICLE_MASTER,False,True,{},11
+FC009,model_year,Vehicle Model Year,INTEGER,VEHICLE_MASTER,False,True,{},12
+FC010,customer_id,Customer ID,STRING,RENTAL_AGREEMENTS,False,True,{},20
+FC011,checkout_date,Rental Checkout Date,DATE,RENTAL_AGREEMENTS,False,True,{},21
+FC012,checkin_date,Rental Checkin Date,DATE,RENTAL_AGREEMENTS,False,True,{},22
+FC013,check_out_mileage,Checkout Mileage,INTEGER,RA_VEHICLE_DETAILS,False,True,{},23
+FC014,check_in_mileage,Checkin Mileage,INTEGER,RA_VEHICLE_DETAILS,False,True,{},24
+FC015,damage_amount,Damage Amount,DECIMAL,CLAIM_ESTIMATES,False,True,"{""type"":""non_negative""}",30
+FC016,towing_amount,Towing Amount,DECIMAL,CLAIM_ESTIMATES,False,True,"{""type"":""non_negative""}",31
+FC017,storage_amount,Storage Amount,DECIMAL,CLAIM_ESTIMATES,False,True,"{""type"":""non_negative""}",32
+FC018,amount_collected,Amount Collected,DECIMAL,FINANCIAL_TRANSACTIONS,False,True,"{""type"":""completed_transactions_only""}",40
+FC019,claim_status,Claim Status,STRING,SYSTEM,True,True,"{""type"":""allowed_status""}",50

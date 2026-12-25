@@ -1,0 +1,1 @@
+incident_id,claim_id,incident_time,incident_location,incident_city,incident_state,incident_zip,accident_description,police_report_number,police_report_available,third_party_involved,injuries_reported,weather_condition,road_condition,created_at

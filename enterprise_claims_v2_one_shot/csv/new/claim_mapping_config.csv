@@ -1,0 +1,17 @@
+mapping_id,target_field,source_table,source_field,mapping_type,is_active,priority
+MC001,vehicle_id,vehicle_master,vehicle_id,DIRECT,True,1
+MC002,vin,vehicle_master,vin,DIRECT,True,1
+MC003,make,vehicle_master,make,DIRECT,True,1
+MC004,model,vehicle_master,model,DIRECT,True,1
+MC005,model_year,vehicle_master,model_year,DIRECT,True,1
+MC006,vehicle_status,vehicle_master,vehicle_status,DIRECT,True,1
+MC007,home_state,vehicle_master,home_state,DIRECT,True,1
+MC008,ra_number,rental_agreements,ra_number,DIRECT,True,1
+MC009,customer_id,rental_agreements,customer_id,DIRECT,True,1
+MC010,checkout_date,rental_agreements,checkout_date,DIRECT,True,1
+MC011,checkin_date,rental_agreements,checkin_date,DIRECT,True,1
+MC012,ra_status,rental_agreements,ra_status,DIRECT,True,1
+MC013,check_out_mileage,ra_vehicle_details,check_out_mileage,DIRECT,True,1
+MC014,check_in_mileage,ra_vehicle_details,check_in_mileage,DIRECT,True,1
+MC015,check_out_condition,ra_vehicle_details,check_out_condition,DIRECT,True,1
+MC016,check_in_condition,ra_vehicle_details,check_in_condition,DIRECT,True,1
